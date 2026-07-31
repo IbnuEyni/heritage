@@ -5,7 +5,7 @@ class AppConstants {
   // 3. For physical device: flutter run --dart-define=BASE_URL=http://<your-ip>:8000/api
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://heritage-production-4728.up.railway.app/api',
+    defaultValue: 'https://kebena-heritage-server-296110891551.us-central1.run.app/api',
   );
 
   static const String fcmTopicWoreda = 'woreda_updates';
