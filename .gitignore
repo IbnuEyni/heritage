@@ -34,3 +34,5 @@ server/.venv/
 *.swo
 .idea/
 .vscode/
+mobile/android/build/
+android/

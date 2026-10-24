@@ -12,3 +12,8 @@ server.log
 uploads/tts/
 my_kebena_photos/
 *.pdf
+venv/
+.venv/
+docs/
+seed*.py
+upload_images.py
