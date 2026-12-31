@@ -2,10 +2,10 @@
 # Cloud Run Deployment Script for Kebena Heritage Backend
 # Run this from the server/ directory
 
-PROJECT_ID="alumni-registration-email"
+PROJECT_ID="project-00136650-ac28-4bd7-b81"
 REGION="us-central1"
 SERVICE_NAME="kebena-heritage-server"
-IMAGE="gcr.io/$PROJECT_ID/$SERVICE_NAME"
+IMAGE="us-central1-docker.pkg.dev/$PROJECT_ID/kebena/$SERVICE_NAME"
 
 echo "==> Setting GCP project..."
 gcloud config set project $PROJECT_ID
@@ -14,7 +14,8 @@ echo "==> Enabling required APIs..."
 gcloud services enable \
   run.googleapis.com \
   cloudbuild.googleapis.com \
-  containerregistry.googleapis.com \
+  artifactregistry.googleapis.com \
+  sqladmin.googleapis.com \
   secretmanager.googleapis.com
 
 echo "==> Building and pushing Docker image..."
@@ -26,6 +27,7 @@ gcloud run deploy $SERVICE_NAME \
   --platform managed \
   --region $REGION \
   --allow-unauthenticated \
+  --add-cloudsql-instances "$PROJECT_ID:$REGION:kebena-db" \
   --port 8080 \
   --memory 512Mi \
   --cpu 1 \

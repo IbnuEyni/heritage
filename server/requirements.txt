@@ -1,5 +1,6 @@
 flask==3.0.3
 flask-sqlalchemy==3.1.1
+SQLAlchemy==2.0.55
 flask-jwt-extended==4.6.0
 flask-migrate==4.0.7
 flask-limiter==3.7.0
