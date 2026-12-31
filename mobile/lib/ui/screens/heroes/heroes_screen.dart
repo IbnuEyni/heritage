@@ -49,7 +49,8 @@ class HeroesScreen extends ConsumerWidget {
               preferredSize: const Size.fromHeight(52),
               child: _CategoryTabs(
                 selected: filter,
-                onSelect: (c) => ref.read(_heroFilterProvider.notifier).state = c,
+                onSelect: (c) =>
+                    ref.read(_heroFilterProvider.notifier).state = c,
                 isDark: isDark,
                 categoryLabels: categoryLabels,
               ),
@@ -72,9 +73,9 @@ class HeroesScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.shield_outlined,
-                        size: 52,
-                        color: AppColors.primary.withValues(alpha: 0.25)),
+                    const Opacity(
+                        opacity: 0.6,
+                        child: Text('⚔️', style: TextStyle(fontSize: 48))),
                     const SizedBox(height: 16),
                     Text(l.noHeroesFound,
                         style: Theme.of(context).textTheme.titleMedium),
@@ -121,27 +122,40 @@ class _HeroesAppBarBackground extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: isDark
-                  ? const [Color(0xFF060F09), Color(0xFF0D2118), Color(0xFF1B4332)]
-                  : const [Color(0xFF0D2118), Color(0xFF1B4332), Color(0xFF2D6A4F)],
+                  ? const [
+                      Color(0xFF102015),
+                      Color(0xFF1C1710),
+                      Color(0xFF6B4A1E)
+                    ]
+                  : const [
+                      Color(0xFF16241A),
+                      Color(0xFF3E5E48),
+                      Color(0xFFA67520)
+                    ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
           ),
         ),
         Positioned(
-          top: -40, right: -40,
+          top: -40,
+          right: -40,
           child: Container(
-            width: 200, height: 200,
+            width: 200,
+            height: 200,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.gold.withValues(alpha: 0.10), width: 1.5),
+              border: Border.all(
+                  color: AppColors.gold.withValues(alpha: 0.10), width: 1.5),
             ),
           ),
         ),
         Positioned(
-          top: 30, right: 30,
+          top: 30,
+          right: 30,
           child: Container(
-            width: 80, height: 80,
+            width: 80,
+            height: 80,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.gold.withValues(alpha: 0.06),
@@ -149,11 +163,17 @@ class _HeroesAppBarBackground extends StatelessWidget {
           ),
         ),
         Positioned(
-          bottom: 0, left: 0, right: 0, height: 60,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 60,
           child: Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Colors.transparent, Colors.black.withValues(alpha: 0.35)],
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withValues(alpha: 0.35)
+                ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
@@ -161,31 +181,39 @@ class _HeroesAppBarBackground extends StatelessWidget {
           ),
         ),
         Positioned(
-          left: 20, right: 20, bottom: 20, top: topPad + 8,
+          left: 20,
+          right: 20,
+          bottom: 20,
+          top: topPad + 8,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: AppColors.gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppColors.gold.withValues(alpha: 0.35)),
+                  gradient: LinearGradient(
+                    colors: [
+                      AppColors.gold.withValues(alpha: 0.9),
+                      AppColors.goldLight.withValues(alpha: 0.4),
+                      AppColors.gold.withValues(alpha: 0.9),
+                    ],
+                  ),
+                  border: Border.all(color: AppColors.gold, width: 1.2),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 5, height: 5,
-                      decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.gold),
-                    ),
-                    const SizedBox(width: 6),
                     Text(
                       l.hallOfLegends,
                       style: const TextStyle(
-                        color: AppColors.gold, fontSize: 10,
-                        fontWeight: FontWeight.w700, letterSpacing: 1.2,
+                        color: Color(0xFF2A1D08),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.4,
                       ),
                     ),
                   ],
@@ -195,16 +223,21 @@ class _HeroesAppBarBackground extends StatelessWidget {
               Text(
                 l.kebenaHeroes,
                 style: const TextStyle(
-                  color: Colors.white, fontSize: 30,
+                  color: Colors.white,
+                  fontSize: 30,
                   fontWeight: FontWeight.w800,
                   fontFamily: 'Playfair Display',
-                  letterSpacing: -0.5, height: 1.1,
+                  letterSpacing: -0.5,
+                  height: 1.1,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 l.heroesSubtitle,
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.60), fontSize: 12, height: 1.5),
+                style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.60),
+                    fontSize: 12,
+                    height: 1.5),
               ),
               const SizedBox(height: 16),
             ],
@@ -222,7 +255,13 @@ class _CategoryTabs extends StatelessWidget {
   final bool isDark;
   final Map<String, String> categoryLabels;
 
-  static const _categoryKeys = ['All', 'Warrior', 'Scholar', 'Leader', 'Spiritual'];
+  static const _categoryKeys = [
+    'All',
+    'Warrior',
+    'Scholar',
+    'Leader',
+    'Spiritual'
+  ];
 
   const _CategoryTabs({
     required this.selected,
@@ -237,7 +276,9 @@ class _CategoryTabs extends StatelessWidget {
       height: 52,
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkBg : AppColors.primary,
-        border: Border(bottom: BorderSide(color: Colors.white.withValues(alpha: 0.08), width: 1)),
+        border: Border(
+            bottom: BorderSide(
+                color: Colors.white.withValues(alpha: 0.08), width: 1)),
       ),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
@@ -255,17 +296,21 @@ class _CategoryTabs extends StatelessWidget {
               curve: Curves.easeInOut,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.gold : Colors.white.withValues(alpha: 0.10),
+                color: isSelected
+                    ? AppColors.gold
+                    : Colors.white.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isSelected ? AppColors.gold : Colors.white.withValues(alpha: 0.15),
+                  color: isSelected
+                      ? AppColors.gold
+                      : Colors.white.withValues(alpha: 0.15),
                   width: 1,
                 ),
               ),
               child: Text(
                 label,
                 style: TextStyle(
-                  color: isSelected ? const Color(0xFF0D2118) : Colors.white70,
+                  color: isSelected ? AppColors.darkBg : Colors.white70,
                   fontSize: 12,
                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   letterSpacing: 0.2,
@@ -285,10 +330,10 @@ class _HeroGridCard extends StatelessWidget {
   const _HeroGridCard(this.hero);
 
   static const _categoryAccents = {
-    'Warrior': Color(0xFFB85C5C),
-    'Scholar': Color(0xFF4A7FA5),
-    'Leader': Color(0xFF2D6A4F),
-    'Spiritual': Color(0xFF7B5EA7),
+    'Warrior': AppColors.terracotta,
+    'Scholar': AppColors.gold,
+    'Leader': AppColors.secondary,
+    'Spiritual': AppColors.indigo,
   };
 
   static const _categoryIcons = {
@@ -305,8 +350,10 @@ class _HeroGridCard extends StatelessWidget {
     final accent = _categoryAccents[hero.category] ?? AppColors.primary;
     final cardBg = isDark ? AppColors.darkCard : AppColors.lightCard;
     final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final textPrimary = isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final textMuted = isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted;
+    final textPrimary =
+        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
+    final textMuted =
+        isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted;
     final icon = _categoryIcons[hero.category] ?? '🏛️';
 
     return GestureDetector(
@@ -337,8 +384,8 @@ class _HeroGridCard extends StatelessWidget {
                     CachedNetworkImage(
                       imageUrl: hero.imageUrl!,
                       fit: BoxFit.cover,
-                      errorWidget: (_, __, ___) =>
-                          _PlaceholderBg(accent: accent, icon: icon, isDark: isDark),
+                      errorWidget: (_, __, ___) => _PlaceholderBg(
+                          accent: accent, icon: icon, isDark: isDark),
                     )
                   else
                     _PlaceholderBg(accent: accent, icon: icon, isDark: isDark),
@@ -346,17 +393,41 @@ class _HeroGridCard extends StatelessWidget {
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.55)],
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withValues(alpha: 0.7)
+                          ],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           stops: const [0.4, 1.0],
                         ),
                       ),
                     ),
+                  // Inner shadow at the base — grounds the text card below
                   Positioned(
-                    top: 10, left: 10,
+                    left: 0,
+                    right: 0,
+                    bottom: -1,
+                    height: 18,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withValues(alpha: 0.5)
+                          ],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 10,
+                    left: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: accent.withValues(alpha: 0.90),
                         borderRadius: BorderRadius.circular(20),
@@ -364,8 +435,10 @@ class _HeroGridCard extends StatelessWidget {
                       child: Text(
                         hero.category.toUpperCase(),
                         style: const TextStyle(
-                          color: Colors.white, fontSize: 8,
-                          fontWeight: FontWeight.w700, letterSpacing: 0.8,
+                          color: Colors.white,
+                          fontSize: 8,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.5,
                         ),
                       ),
                     ),
@@ -381,27 +454,42 @@ class _HeroGridCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(hero.title,
-                        style: TextStyle(color: textMuted, fontSize: 10, fontWeight: FontWeight.w500),
-                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                        style: TextStyle(
+                            color: textMuted,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 3),
                     Text(hero.name,
                         style: tt.titleSmall?.copyWith(
-                            color: textPrimary, fontWeight: FontWeight.w700, height: 1.2, fontSize: 13),
-                        maxLines: 2, overflow: TextOverflow.ellipsis),
+                            color: textPrimary,
+                            fontWeight: FontWeight.w700,
+                            height: 1.2,
+                            fontSize: 13),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis),
                     const Spacer(),
                     Row(
                       children: [
                         Container(
-                          width: 3, height: 3,
-                          decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.gold),
+                          width: 3,
+                          height: 3,
+                          decoration: const BoxDecoration(
+                              shape: BoxShape.circle, color: AppColors.gold),
                         ),
                         const SizedBox(width: 5),
                         Expanded(
                           child: Text(hero.era,
-                              style: const TextStyle(color: AppColors.gold, fontSize: 10, fontWeight: FontWeight.w600),
-                              maxLines: 1, overflow: TextOverflow.ellipsis),
+                              style: const TextStyle(
+                                  color: AppColors.gold,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis),
                         ),
-                        Icon(Icons.arrow_forward_rounded, size: 12, color: accent.withValues(alpha: 0.7)),
+                        Icon(Icons.arrow_forward_rounded,
+                            size: 12, color: accent.withValues(alpha: 0.7)),
                       ],
                     ),
                   ],
@@ -419,7 +507,8 @@ class _PlaceholderBg extends StatelessWidget {
   final Color accent;
   final String icon;
   final bool isDark;
-  const _PlaceholderBg({required this.accent, required this.icon, required this.isDark});
+  const _PlaceholderBg(
+      {required this.accent, required this.icon, required this.isDark});
 
   @override
   Widget build(BuildContext context) {

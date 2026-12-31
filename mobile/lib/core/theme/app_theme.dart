@@ -4,75 +4,108 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   // ── Brand ──────────────────────────────────────────────────────
-  static const primary     = Color(0xFF1B4332); // deep forest green
-  static const primaryLight= Color(0xFF2D6A4F);
-  static const primaryDim  = Color(0xFF40916C);
-  static const gold        = Color(0xFFD4A017); // Ethiopian gold
-  static const goldLight   = Color(0xFFE9C46A);
+  static const primary      = Color(0xFFC8922A); // Ethiopian amber gold
+  static const primaryDeep  = Color(0xFFA67520); // deeper gold
+  static const primaryLight = Color(0xFFD4A84E); // lighter gold
+  static const primarySoft  = Color(0x1AC8922A); // gold tint bg
+
+  static const secondary    = Color(0xFF2D6A4F); // highland green — matches app icon's forest green
+  static const terracotta   = Color(0xFFB85C3A); // Ethiopian clay/pottery
+  static const terracottaSoft = Color(0x16B85C3A);
 
   // ── Dark theme surfaces ────────────────────────────────────────
-  static const darkBg      = Color(0xFF0F0F0F);
-  static const darkSurface = Color(0xFF1A1A1A);
-  static const darkCard    = Color(0xFF242424);
-  static const darkBorder  = Color(0xFF2E2E2E);
-  static const darkDivider = Color(0xFF262626);
+  static const darkBg       = Color(0xFF0C0A07); // charcoal-black, burnt wood
+  static const darkSurface  = Color(0xFF141109); // very dark warm brown
+  static const darkCard     = Color(0xFF1C1710); // dark parchment-brown
+  static const darkCardElevated = Color(0xFF231E13);
+  static const darkBorder   = Color(0xFF2C2418); // warm dark border
+  static const darkBorderStrong = Color(0xFF3A3128);
+  static const darkDivider  = Color(0xFF221C12);
 
   // ── Light theme surfaces ───────────────────────────────────────
-  static const lightBg      = Color(0xFFF8F7F4);
+  static const lightBg      = Color(0xFFFAF5EC); // warm cream/parchment
   static const lightSurface = Color(0xFFFFFFFF);
-  static const lightCard    = Color(0xFFFFFFFF);
-  static const lightBorder  = Color(0xFFE8E4DC);
-  static const lightDivider = Color(0xFFEEEBE4);
+  static const lightCard    = Color(0xFFFFFDF8); // slightly warm white
+  static const lightBorder  = Color(0xFFE8DCC8); // warm beige border
+  static const lightDivider = Color(0xFFEFE7D9);
 
   // ── Text ───────────────────────────────────────────────────────
-  static const darkTextPrimary   = Color(0xFFF5F5F5);
-  static const darkTextSecondary = Color(0xFF9E9E9E);
-  static const darkTextMuted     = Color(0xFF616161);
+  static const darkTextPrimary   = Color(0xFFF0E6D3); // warm off-white parchment
+  static const darkTextSecondary = Color(0xFFB0A08A); // warm gray
+  static const darkTextMuted     = Color(0xFF6E6050); // muted warm brown
 
-  static const lightTextPrimary   = Color(0xFF1A1A1A);
-  static const lightTextSecondary = Color(0xFF6B6B6B);
-  static const lightTextMuted     = Color(0xFFAAAAAA);
+  static const lightTextPrimary   = Color(0xFF1E1610); // very dark warm brown
+  static const lightTextSecondary = Color(0xFF5C4E3A);
+  static const lightTextMuted     = Color(0xFF9A8A78);
 
-  // ── Semantic ───────────────────────────────────────────────────
-  static const error   = Color(0xFFE53935);
-  static const success = Color(0xFF2E7D32);
-  static const info    = Color(0xFF1565C0);
+  // ── Scrim ──────────────────────────────────────────────────────
+  static const scrim       = Color(0x8C0C0A07);
+  static const scrimStrong = Color(0xD10C0A07);
 
-  // ── Category ──────────────────────────────────────────────────
+  // ── Aliases kept for backward compat ────────────────────────────
+  static const gold       = primary;
+  static const goldLight  = primaryLight;
+  static const parchment  = Color(0xFFF2E8D5); // aged manuscript
+
+  // ── Category colors ────────────────────────────────────────────
   static Color categoryColor(String cat) => switch (cat.toLowerCase()) {
-    'culture' => const Color(0xFF6A1B9A),
-    'woreda'  => const Color(0xFF0277BD),
-    _         => const Color(0xFF2E7D32),
+    'culture'        => const Color(0xFFB85C3A), // terracotta
+    'education'      => secondary, // highland green
+    'economy'        => const Color(0xFFC8922A), // gold
+    'infrastructure' => const Color(0xFF4A6A7A), // slate blue
+    'events'         => const Color(0xFF7B5EA7), // indigo
+    'woreda'         => secondary,
+    'faith'          => const Color(0xFF7B5EA7),
+    'language'       => const Color(0xFFC8922A),
+    'heritage'       => const Color(0xFFB85C3A),
+    _                => secondary,
   };
+
+  // ── Hero category colors ───────────────────────────────────────
+  static const heroWarrior  = Color(0xFFB85C3A); // terracotta
+  static const heroScholar  = Color(0xFFC8922A); // gold
+  static const heroLeader   = secondary; // highland green
+  static const heroSpiritual= Color(0xFF4A3A6A); // deep indigo
+  static const indigo        = Color(0xFF4A3A6A); // alias
 }
 
 class AppTheme {
   static TextTheme _textTheme(Color primary, Color secondary, Color muted) {
     return TextTheme(
-      displayLarge:  GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w700, fontSize: 32),
-      displayMedium: GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w700, fontSize: 26),
-      displaySmall:  GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w600, fontSize: 22),
-      headlineMedium:GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w600, fontSize: 20),
-      titleLarge:    GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w600, fontSize: 17),
-      titleMedium:   GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w600, fontSize: 15),
-      titleSmall:    GoogleFonts.inter(color: secondary, fontWeight: FontWeight.w500, fontSize: 13),
-      bodyLarge:     GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w400, fontSize: 15, height: 1.6),
-      bodyMedium:    GoogleFonts.inter(color: secondary, fontWeight: FontWeight.w400, fontSize: 13, height: 1.5),
-      bodySmall:     GoogleFonts.inter(color: muted,     fontWeight: FontWeight.w400, fontSize: 12),
-      labelLarge:    GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w600, fontSize: 13, letterSpacing: .2),
-      labelSmall:    GoogleFonts.inter(color: muted,     fontWeight: FontWeight.w500, fontSize: 11, letterSpacing: .8),
+      displayLarge:   GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w700, fontSize: 34, letterSpacing: -0.8, height: 1.15),
+      displayMedium:  GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w700, fontSize: 28, letterSpacing: -0.5, height: 1.2),
+      displaySmall:   GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w600, fontSize: 22, letterSpacing: -0.3, height: 1.25),
+      headlineMedium: GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w600, fontSize: 20, height: 1.3),
+      headlineSmall:  GoogleFonts.playfairDisplay(color: primary, fontWeight: FontWeight.w600, fontSize: 18, height: 1.3),
+      titleLarge:     GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w600, fontSize: 17),
+      titleMedium:    GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w600, fontSize: 15),
+      titleSmall:     GoogleFonts.inter(color: secondary, fontWeight: FontWeight.w500, fontSize: 13),
+      bodyLarge:      GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w400, fontSize: 16, height: 1.75),
+      bodyMedium:     GoogleFonts.inter(color: secondary, fontWeight: FontWeight.w400, fontSize: 14, height: 1.65),
+      bodySmall:      GoogleFonts.inter(color: muted,     fontWeight: FontWeight.w400, fontSize: 12, height: 1.5),
+      labelLarge:     GoogleFonts.inter(color: primary,   fontWeight: FontWeight.w600, fontSize: 13, letterSpacing: 0.3),
+      labelMedium:    GoogleFonts.inter(color: secondary, fontWeight: FontWeight.w500, fontSize: 12, letterSpacing: 0.2),
+      labelSmall:     GoogleFonts.inter(color: muted,     fontWeight: FontWeight.w600, fontSize: 10, letterSpacing: 1.2),
     );
   }
 
-  static ThemeData get light {
+  static TextStyle ethiopic({double fontSize = 14, Color? color, FontWeight? fontWeight}) {
+    return GoogleFonts.notoSerifEthiopic(
+      fontSize: fontSize,
+      color: color,
+      fontWeight: fontWeight ?? FontWeight.w400,
+    );
+  }
+
+  static ThemeData light({bool ethiopic = false}) {
     const cs = ColorScheme.light(
-      primary:   AppColors.primary,
-      secondary: AppColors.gold,
-      surface:   AppColors.lightSurface,
-      error:     AppColors.error,
-      onPrimary: Colors.white,
+      primary:     AppColors.primary,
+      secondary:   AppColors.secondary,
+      surface:     AppColors.lightSurface,
+      error:       Color(0xFFB04528),
+      onPrimary:   Colors.white,
       onSecondary: Colors.white,
-      onSurface: AppColors.lightTextPrimary,
+      onSurface:   AppColors.lightTextPrimary,
     );
     return ThemeData(
       useMaterial3: true,
@@ -90,6 +123,7 @@ class AppTheme {
           color: AppColors.lightTextPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
+          letterSpacing: -0.3,
         ),
         systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -130,15 +164,15 @@ class AppTheme {
     );
   }
 
-  static ThemeData get dark {
+  static ThemeData dark({bool ethiopic = false}) {
     const cs = ColorScheme.dark(
-      primary:   AppColors.primaryDim,
-      secondary: AppColors.goldLight,
-      surface:   AppColors.darkSurface,
-      error:     AppColors.error,
-      onPrimary: Colors.white,
-      onSecondary: AppColors.darkBg,
-      onSurface: AppColors.darkTextPrimary,
+      primary:     AppColors.primaryLight,
+      secondary:   AppColors.secondary,
+      surface:     AppColors.darkSurface,
+      error:       Color(0xFFC0563A),
+      onPrimary:   AppColors.darkBg,
+      onSecondary: Colors.white,
+      onSurface:   AppColors.darkTextPrimary,
     );
     return ThemeData(
       useMaterial3: true,
@@ -156,6 +190,7 @@ class AppTheme {
           color: AppColors.darkTextPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
+          letterSpacing: -0.3,
         ),
         systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -179,14 +214,14 @@ class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.darkBorder)),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.darkBorder)),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.primaryDim, width: 1.5)),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.primaryLight, width: 1.5)),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.primaryDim),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.primaryLight),
       iconTheme: const IconThemeData(color: AppColors.darkTextSecondary, size: 22),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryDim,
-          foregroundColor: Colors.white,
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.darkBg,
           elevation: 0,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
@@ -196,3 +231,4 @@ class AppTheme {
     );
   }
 }
+

@@ -2,7 +2,6 @@ import '../../core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/theme/app_theme.dart';
-import '../../l10n/app_localizations.dart';
 import 'home/home_screen.dart';
 import 'heritage/heritage_screen.dart';
 import 'dictionary/dictionary_screen.dart';
@@ -76,26 +75,32 @@ class _FloatingNav extends StatelessWidget {
       _NavItem(Icons.newspaper_outlined,        Icons.newspaper_rounded,        l.navNews),
       _NavItem(Icons.shield_outlined,           Icons.shield_rounded,           l.navHeroes),
     ];
+
     final bg     = isDark ? AppColors.darkCard : Colors.white;
     final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final shadow = isDark ? Colors.black : AppColors.primary;
 
     return SafeArea(
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
         child: Container(
-          height: 80,
+          height: 72,
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(40),
             border: Border.all(color: border, width: 1),
             boxShadow: [
               BoxShadow(
-                color: shadow.withValues(alpha: isDark ? 0.55 : 0.14),
-                blurRadius: 28,
+                color: Colors.black.withValues(alpha: isDark ? 0.55 : 0.10),
+                blurRadius: 32,
                 spreadRadius: 0,
                 offset: const Offset(0, 8),
+              ),
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: isDark ? 0.08 : 0.05),
+                blurRadius: 20,
+                spreadRadius: -4,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -119,7 +124,7 @@ class _FloatingNav extends StatelessWidget {
   }
 }
 
-// ── Regular tab ───────────────────────────────────────────────────────────────
+// ── Tab ───────────────────────────────────────────────────────────────────────
 class _Tab extends StatefulWidget {
   final _NavItem item;
   final bool selected;
@@ -139,7 +144,6 @@ class _Tab extends StatefulWidget {
 
 class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
   late final AnimationController _ctrl;
-  late final Animation<double> _scale;
 
   @override
   void initState() {
@@ -151,7 +155,6 @@ class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
       upperBound: 1.0,
       value: 1.0,
     );
-    _scale = _ctrl;
   }
 
   @override
@@ -161,17 +164,12 @@ class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
   }
 
   void _onTapDown(_) => _ctrl.reverse();
-  void _onTapUp(_) {
-    _ctrl.forward();
-    widget.onTap();
-  }
+  void _onTapUp(_) { _ctrl.forward(); widget.onTap(); }
   void _onTapCancel() => _ctrl.forward();
 
   @override
   Widget build(BuildContext context) {
-    final inactiveColor = widget.isDark
-        ? AppColors.darkTextMuted
-        : AppColors.lightTextMuted;
+    final inactiveColor = widget.isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted;
     final sel = widget.selected;
 
     return GestureDetector(
@@ -180,23 +178,24 @@ class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
       onTapCancel: _onTapCancel,
       behavior: HitTestBehavior.opaque,
       child: ScaleTransition(
-        scale: _scale,
+        scale: _ctrl,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 250),
               curve: Curves.easeInOut,
-              width: 46,
-              height: 46,
+              width: 44,
+              height: 44,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
+                // amber gold active — matches bolt app
                 color: sel ? AppColors.primary : Colors.transparent,
                 boxShadow: sel
                     ? [
                         BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.30),
-                          blurRadius: 12,
+                          color: AppColors.primary.withValues(alpha: 0.35),
+                          blurRadius: 14,
                           spreadRadius: 0,
                           offset: const Offset(0, 3),
                         ),
@@ -205,17 +204,20 @@ class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
               ),
               child: Icon(
                 sel ? widget.item.activeIcon : widget.item.icon,
-                color: sel ? Colors.white : inactiveColor,
-                size: 22,
+                // dark text on gold circle (like bolt app textOnAccent)
+                color: sel ? AppColors.darkBg : inactiveColor,
+                size: 21,
               ),
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 3),
             AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 200),
               style: TextStyle(
+                fontFamily: 'Inter',
                 fontSize: 10,
                 fontWeight: sel ? FontWeight.w700 : FontWeight.w400,
                 color: sel ? AppColors.primary : inactiveColor,
+                letterSpacing: sel ? 0.2 : 0,
               ),
               child: Text(widget.item.label),
             ),
@@ -225,7 +227,6 @@ class _TabState extends State<_Tab> with SingleTickerProviderStateMixin {
     );
   }
 }
-
 
 class _NavItem {
   final IconData icon;

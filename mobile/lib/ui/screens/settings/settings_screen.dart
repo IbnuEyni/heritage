@@ -293,7 +293,7 @@ class _SectionHeader extends StatelessWidget {
         title.toUpperCase(),
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.gold,
-              letterSpacing: 1.2,
+              letterSpacing: 2.0,
             ),
       ),
     );

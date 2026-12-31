@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/tts_service.dart';
 import '../../../domain/entities/entities.dart';
-import '../../../l10n/app_localizations.dart';
 
 class DictionaryDetailScreen extends StatefulWidget {
   final DictionaryEntity entry;
@@ -102,7 +101,8 @@ class _DictionaryDetailScreenState extends State<DictionaryDetailScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (entry.category != null) ...[
-                    _CategoryBadge(label: entry.category!, color: primary),
+                    _CategoryBadge(
+                        label: entry.category!, color: AppColors.terracotta),
                     const SizedBox(height: 16),
                   ],
                   Row(
@@ -115,7 +115,9 @@ class _DictionaryDetailScreenState extends State<DictionaryDetailScreen> {
                             color: primary,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'Playfair Display',
-                            letterSpacing: -0.5,
+                            fontSize: 48,
+                            letterSpacing: -0.8,
+                            height: 1.0,
                           ),
                         ),
                       ),
@@ -127,11 +129,13 @@ class _DictionaryDetailScreenState extends State<DictionaryDetailScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Text(
                     context.l.affooLanguage,
                     style: tt.bodySmall?.copyWith(color: textSecondary),
                   ),
+                  const SizedBox(height: 16),
+                  Divider(height: 1, color: border),
                   const SizedBox(height: 16),
                   Row(
                     children: [
@@ -309,9 +313,7 @@ class _SpeakChip extends StatelessWidget {
             const SizedBox(width: 4),
             Text(label,
                 style: TextStyle(
-                    color: color,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600)),
+                    color: color, fontSize: 11, fontWeight: FontWeight.w600)),
           ],
         ),
       ),
@@ -348,15 +350,6 @@ class _SectionCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Container(
-              width: 3,
-              height: 14,
-              decoration: BoxDecoration(
-                color: AppColors.gold,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(width: 8),
             Text(title,
                 style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
           ]),
@@ -397,7 +390,13 @@ class _TranslationRow extends StatelessWidget {
                   style: tt.bodySmall?.copyWith(color: textSecondary)),
               const SizedBox(height: 3),
               Text(translation,
-                  style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                  style: language == 'Amharic'
+                      ? AppTheme.ethiopic(
+                          color: Theme.of(context).textTheme.bodyLarge!.color!,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        )
+                      : tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
             ],
           ),
         ),
@@ -439,9 +438,7 @@ class _ExampleTile extends StatelessWidget {
             child: Center(
               child: Text('$index',
                   style: TextStyle(
-                      color: color,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700)),
+                      color: color, fontSize: 11, fontWeight: FontWeight.w700)),
             ),
           ),
           const SizedBox(width: 10),
@@ -489,9 +486,7 @@ class _SynonymChip extends StatelessWidget {
           children: [
             Text(word,
                 style: TextStyle(
-                    color: color,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600)),
+                    color: color, fontSize: 13, fontWeight: FontWeight.w600)),
             const SizedBox(width: 5),
             Icon(Icons.volume_up_rounded,
                 color: color.withValues(alpha: 0.5), size: 13),
@@ -524,7 +519,7 @@ class _CategoryBadge extends StatelessWidget {
           color: color,
           fontSize: 10,
           fontWeight: FontWeight.w700,
-          letterSpacing: 1,
+          letterSpacing: 1.5,
         ),
       ),
     );

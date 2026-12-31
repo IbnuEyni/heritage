@@ -26,7 +26,7 @@ class _ShimmerBox extends StatelessWidget {
 
 Widget _shimmerWrap(Widget child) => Shimmer.fromColors(
       baseColor: AppColors.darkCard,
-      highlightColor: AppColors.darkSurface,
+      highlightColor: AppColors.darkCardElevated,
       child: child,
     );
 

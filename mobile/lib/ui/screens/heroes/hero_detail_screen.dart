@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/entities/entities.dart';
-import '../../../l10n/app_localizations.dart';
 
 class HeroDetailScreen extends StatelessWidget {
   final HeroEntity hero;
@@ -90,7 +89,7 @@ class HeroDetailScreen extends StatelessWidget {
                               color: Colors.white,
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 1,
+                              letterSpacing: 1.5,
                             ),
                           ),
                         ),

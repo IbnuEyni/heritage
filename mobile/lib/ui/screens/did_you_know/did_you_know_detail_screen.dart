@@ -2,7 +2,6 @@ import '../../../core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/entities/entities.dart';
-import '../../../l10n/app_localizations.dart';
 
 class DidYouKnowDetailScreen extends StatelessWidget {
   final DidYouKnowEntity item;
@@ -65,7 +64,7 @@ class DidYouKnowDetailScreen extends StatelessWidget {
                             color: Colors.white,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1,
+                            letterSpacing: 1.5,
                           ),
                         ),
                       ),

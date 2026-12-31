@@ -25,89 +25,103 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
-      body: Container(
+      body: SizedBox(
         width: size.width,
         height: size.height,
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0, -0.2),
-            radius: 1.4,
-            colors: [
-              Color(0xFF2D6A4F), // primaryLight at centre
-              Color(0xFF1B4332), // primary mid
-              Color(0xFF0D2B1F), // deep dark edge
-            ],
-            stops: [0.0, 0.55, 1.0],
-          ),
-        ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // ── Emblem ──────────────────────────────────────────
-              SizedBox(
-                width: 148,
-                height: 148,
-                child: CustomPaint(painter: _EmblemPainter()),
-              ).animate().fadeIn(duration: 800.ms, curve: Curves.easeOut).scale(
-                    begin: const Offset(0.65, 0.65),
-                    duration: 900.ms,
-                    curve: Curves.easeOutBack,
-                  ),
-
-              const SizedBox(height: 36),
-
-              // ── App name ─────────────────────────────────────────
-              Text(
-                'KEBENA',
-                style: GoogleFonts.playfairDisplay(
-                  color: Colors.white,
-                  fontSize: 36,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 8,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Kebena landscape — the cultural backdrop behind the emblem
+            Image.asset(
+              'assets/images/kebena_community.jpeg',
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+            // Golden-hour vignette scrim so the emblem and text stay legible
+            Container(
+              decoration: const BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment(0, -0.2),
+                  radius: 1.4,
+                  colors: [
+                    Color(0xCC3A2C14), // warm amber-brown at centre
+                    Color(0xE61C1710), // dark parchment-brown mid
+                    Color(0xF20C0A07), // charcoal-black edge
+                  ],
+                  stops: [0.0, 0.55, 1.0],
                 ),
-              )
-                  .animate(delay: 450.ms)
-                  .fadeIn(duration: 700.ms)
-                  .slideY(begin: 0.25, duration: 700.ms, curve: Curves.easeOut),
+              ),
+            ),
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // ── Emblem ──────────────────────────────────────────
+                  SizedBox(
+                    width: 148,
+                    height: 148,
+                    child: CustomPaint(painter: _EmblemPainter()),
+                  )
+                      .animate()
+                      .fadeIn(duration: 800.ms, curve: Curves.easeOut)
+                      .scale(
+                        begin: const Offset(0.65, 0.65),
+                        duration: 900.ms,
+                        curve: Curves.easeOutBack,
+                      ),
 
-              const SizedBox(height: 8),
+                  const SizedBox(height: 36),
 
-              // ── Subtitle ─────────────────────────────────────────
-              Text(
-                'H E R I T A G E',
-                style: GoogleFonts.inter(
-                  color: AppColors.gold,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: 6,
-                ),
-              )
-                  .animate(delay: 650.ms)
-                  .fadeIn(duration: 700.ms)
-                  .slideY(begin: 0.25, duration: 700.ms, curve: Curves.easeOut),
+                  // ── App name ─────────────────────────────────────────
+                  Text(
+                    'KEBENA',
+                    style: GoogleFonts.playfairDisplay(
+                      color: Colors.white,
+                      fontSize: 36,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 8,
+                    ),
+                  ).animate(delay: 450.ms).fadeIn(duration: 700.ms).slideY(
+                      begin: 0.25, duration: 700.ms, curve: Curves.easeOut),
 
-              const SizedBox(height: 52),
+                  const SizedBox(height: 8),
 
-              // ── Ornament divider ─────────────────────────────────
-              _OrnamentDivider()
-                  .animate(delay: 900.ms)
-                  .fadeIn(duration: 600.ms)
-                  .scaleX(begin: 0.4, duration: 600.ms, curve: Curves.easeOut),
+                  // ── Subtitle ─────────────────────────────────────────
+                  Text(
+                    'H E R I T A G E',
+                    style: GoogleFonts.inter(
+                      color: AppColors.gold,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      letterSpacing: 6,
+                    ),
+                  ).animate(delay: 650.ms).fadeIn(duration: 700.ms).slideY(
+                      begin: 0.25, duration: 700.ms, curve: Curves.easeOut),
 
-              const SizedBox(height: 22),
+                  const SizedBox(height: 52),
 
-              Text(
-                'Culture · History · Community',
-                style: GoogleFonts.cormorantGaramond(
-                  color: Colors.white.withValues(alpha: 0.45),
-                  fontSize: 13,
-                  fontStyle: FontStyle.italic,
-                  letterSpacing: 1.5,
-                ),
-              ).animate(delay: 1050.ms).fadeIn(duration: 600.ms),
-            ],
-          ),
+                  // ── Ornament divider ─────────────────────────────────
+                  _OrnamentDivider()
+                      .animate(delay: 900.ms)
+                      .fadeIn(duration: 600.ms)
+                      .scaleX(
+                          begin: 0.4, duration: 600.ms, curve: Curves.easeOut),
+
+                  const SizedBox(height: 22),
+
+                  Text(
+                    'Culture · History · Community',
+                    style: GoogleFonts.cormorantGaramond(
+                      color: Colors.white.withValues(alpha: 0.45),
+                      fontSize: 13,
+                      fontStyle: FontStyle.italic,
+                      letterSpacing: 1.5,
+                    ),
+                  ).animate(delay: 1050.ms).fadeIn(duration: 600.ms),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -203,7 +217,7 @@ class _EmblemPainter extends CustomPainter {
       r * 0.76,
       Paint()
         ..shader = const RadialGradient(
-          colors: [Color(0xFF3A7D5E), Color(0xFF1B4332)],
+          colors: [Color(0xFF4A3A1C), AppColors.darkCard],
           stops: [0.0, 1.0],
         ).createShader(
             Rect.fromCircle(center: Offset(cx, cy), radius: r * 0.76)),
@@ -242,7 +256,7 @@ class _EmblemPainter extends CustomPainter {
       Offset(cx, cy),
       r * 0.05,
       Paint()
-        ..color = const Color(0xFF1B4332)
+        ..color = AppColors.darkCard
         ..style = PaintingStyle.fill,
     );
   }

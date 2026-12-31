@@ -148,7 +148,7 @@ class _CategoryChip extends StatelessWidget {
           color: color,
           fontSize: 10,
           fontWeight: FontWeight.w700,
-          letterSpacing: .8,
+          letterSpacing: 1.5,
         ),
       ),
     );

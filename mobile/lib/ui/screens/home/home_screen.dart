@@ -1,4 +1,5 @@
 import '../../../core/utils/l10n_ext.dart';
+import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -9,7 +10,6 @@ import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/providers.dart';
 import '../../../domain/entities/entities.dart';
-import '../../../l10n/app_localizations.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -27,11 +27,11 @@ class HomeScreen extends ConsumerWidget {
         child: FloatingActionButton.extended(
           onPressed: () => context.push('/chat'),
           backgroundColor: AppColors.primary,
-          icon: const Icon(Icons.chat_bubble_rounded,
-              color: Colors.white, size: 20),
+          foregroundColor: AppColors.darkBg,
+          elevation: 0,
+          icon: const Icon(Icons.chat_bubble_rounded, size: 20),
           label: Text(context.l.askKebenaAI,
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.w600)),
+              style: const TextStyle(fontWeight: FontWeight.w700)),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -90,7 +90,7 @@ class HomeScreen extends ConsumerWidget {
 
             SliverToBoxAdapter(
               child: SizedBox(
-                height: MediaQuery.viewPaddingOf(context).bottom + 80 + 24,
+                height: MediaQuery.viewPaddingOf(context).bottom + 80 + 64,
               ),
             ),
           ],
@@ -98,35 +98,6 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _StatBadge extends StatelessWidget {
-  final String value, label;
-  const _StatBadge({required this.value, required this.label});
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              color: AppColors.gold,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.3,
-            ),
-          ),
-          Text(
-            label,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.5),
-              fontSize: 10,
-              letterSpacing: 0.3,
-            ),
-          ),
-        ],
-      );
 }
 
 // ── App bar flexible — elegant transparent → opaque transition ────────────────
@@ -367,7 +338,8 @@ class _HeroBanner extends ConsumerWidget {
           ),
         ),
 
-        // 2. Rich Gradient Overlay (so text at the bottom is perfectly readable)
+        // 2. Golden-hour Gradient Overlay — transparent top, warm amber
+        // through the middle, near-black at the bottom for text contrast.
         Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -375,11 +347,12 @@ class _HeroBanner extends ConsumerWidget {
               end: Alignment.bottomCenter,
               colors: [
                 Colors.black
-                    .withValues(alpha: 0.6), // Dark top for Appbar icons
-                Colors.transparent,
-                Colors.black.withValues(alpha: 0.8), // Dark bottom for cards
+                    .withValues(alpha: 0.55), // Dark top for Appbar icons
+                AppColors.primary.withValues(alpha: 0.28), // golden-hour tint
+                const Color(0xFF0C0A07)
+                    .withValues(alpha: 0.92), // near-black bottom
               ],
-              stops: const [0.0, 0.4, 1.0],
+              stops: const [0.0, 0.45, 1.0],
             ),
           ),
         ),
@@ -422,25 +395,25 @@ class _HeroBanner extends ConsumerWidget {
                     ],
                   ),
                 ),
-                // Welcome Title
+                // Affoo greeting leads — the language is the whole point
                 Text(
-                  context.l.goodEvening,
+                  'Akkam!',
                   style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                    fontSize: 40,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'Playfair Display',
+                    letterSpacing: -0.8,
+                    height: 1.05,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   context.l.exploreKebena,
                   style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 34,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Playfair Display',
-                    letterSpacing: -0.5,
-                    height: 1.1,
+                    color: Colors.white70,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -454,69 +427,81 @@ class _HeroBanner extends ConsumerWidget {
                     if (word == null) return const SizedBox.shrink();
                     return GestureDetector(
                       onTap: () => context.push('/word-detail', extra: word),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                          child: Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.2)),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    color:
-                                        AppColors.gold.withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        padding: const EdgeInsets.all(1.4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              AppColors.gold.withValues(alpha: 0.85),
+                              AppColors.gold.withValues(alpha: 0.05),
+                              AppColors.gold.withValues(alpha: 0.5),
+                            ],
+                          ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(15),
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      color:
+                                          AppColors.gold.withValues(alpha: 0.2),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: const Icon(Icons.volume_up_rounded,
+                                        color: AppColors.gold, size: 24),
                                   ),
-                                  child: const Icon(Icons.volume_up_rounded,
-                                      color: AppColors.gold, size: 24),
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        context.l
-                                            .wordOfTheDay,
-                                        style: const TextStyle(
-                                          color: AppColors.gold,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.bold,
-                                          letterSpacing: 1.2,
+                                  const SizedBox(width: 16),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          context.l.wordOfTheDay,
+                                          style: const TextStyle(
+                                            color: AppColors.gold,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                            letterSpacing: 1.2,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        word.kebenaWord,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          word.kebenaWord,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
-                                      ),
-                                      Text(
-                                        '${word.englishTranslation} • ${word.amharicTranslation}',
-                                        style: TextStyle(
-                                          color: Colors.white
-                                              .withValues(alpha: 0.7),
-                                          fontSize: 13,
+                                        Text(
+                                          '${word.englishTranslation} • ${word.amharicTranslation}',
+                                          style: TextStyle(
+                                            color: Colors.white
+                                                .withValues(alpha: 0.7),
+                                            fontSize: 13,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                const Icon(Icons.arrow_forward_ios,
-                                    color: Colors.white54, size: 16),
-                              ],
+                                  const Icon(Icons.arrow_forward_ios,
+                                      color: Colors.white54, size: 16),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -534,29 +519,14 @@ class _HeroBanner extends ConsumerWidget {
   }
 }
 
-class _ArcPainter extends CustomPainter {
-  final Color color;
-  const _ArcPainter({required this.color});
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, size.height)
-      ..quadraticBezierTo(size.width / 2, 0, size.width, size.height)
-      ..close();
-    canvas.drawPath(path, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_ArcPainter old) => old.color != color;
-}
-
 // ── Section Header ────────────────────────────────────────────────────────────
 class _SectionHeader extends StatelessWidget {
   final String title;
+  final String? subtitle;
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  const _SectionHeader(this.title, {this.actionLabel, this.onAction});
+  const _SectionHeader(this.title, {this.subtitle, this.actionLabel, this.onAction});
 
   @override
   Widget build(BuildContext context) {
@@ -564,17 +534,24 @@ class _SectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 28, 16, 14),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Container(
-            width: 3,
-            height: 18,
-            decoration: BoxDecoration(
-              color: AppColors.gold,
-              borderRadius: BorderRadius.circular(2),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: tt.titleMedium),
+                if (subtitle != null)
+                  Text(
+                    subtitle!,
+                    style: tt.bodySmall?.copyWith(
+                      color: (tt.bodySmall?.color ?? AppColors.darkTextMuted)
+                          .withValues(alpha: 0.7),
+                    ),
+                  ),
+              ],
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(child: Text(title, style: tt.titleMedium)),
           if (actionLabel != null)
             GestureDetector(
               onTap: onAction,
@@ -603,7 +580,7 @@ class _DidYouKnowSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionHeader(context.l.didYouKnow),
+        _SectionHeader(context.l.didYouKnow, subtitle: 'Fascinating facts about Kebena'),
         SizedBox(
           height: 168,
           child: state.when(
@@ -646,86 +623,129 @@ class _DidYouKnowCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final accent = _accent;
 
+    final parchmentBg = isDark
+        ? Color.alphaBlend(accent.withValues(alpha: 0.14), AppColors.darkCard)
+        : Color.alphaBlend(accent.withValues(alpha: 0.06), AppColors.parchment);
+
     return GestureDetector(
       onTap: () => context.push('/did-you-know/detail', extra: item),
       child: Container(
         width: 240,
-        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            colors: [
-              accent.withValues(alpha: isDark ? 0.5 : 0.1),
-              accent.withValues(alpha: isDark ? 0.2 : 0.03),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          color: parchmentBg,
           border:
               Border.all(color: accent.withValues(alpha: isDark ? 0.3 : 0.18)),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
           children: [
-            Row(children: [
-              Text(item.emoji, style: const TextStyle(fontSize: 20)),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(20),
-                  border:
-                      Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
-                ),
-                child: Text(
-                  item.label.toUpperCase(),
-                  style: const TextStyle(
-                    color: AppColors.gold,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: .8,
+            const Positioned.fill(child: _GrainOverlay()),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    Text(item.emoji, style: const TextStyle(fontSize: 20)),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                            color: AppColors.gold.withValues(alpha: 0.3)),
+                      ),
+                      child: Text(
+                        item.label.toUpperCase(),
+                        style: const TextStyle(
+                          color: AppColors.gold,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ),
+                  ]),
+                  const SizedBox(height: 10),
+                  Text(
+                    '\u201C',
+                    style: TextStyle(
+                      color: AppColors.gold.withValues(alpha: 0.5),
+                      fontSize: 28,
+                      height: 0.5,
+                      fontFamily: 'Playfair Display',
+                    ),
                   ),
-                ),
-              ),
-            ]),
-            const SizedBox(height: 10),
-            Text(
-              '\u201C',
-              style: TextStyle(
-                color: AppColors.gold.withValues(alpha: 0.5),
-                fontSize: 28,
-                height: 0.5,
-                fontFamily: 'Playfair Display',
+                  const SizedBox(height: 6),
+                  Expanded(
+                    child: Text(
+                      item.fact,
+                      style: tt.bodySmall?.copyWith(height: 1.55),
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    Text(
+                      context.l.readMore,
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(width: 3),
+                    Icon(Icons.arrow_forward, color: accent, size: 11),
+                  ]),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Expanded(
-              child: Text(
-                item.fact,
-                style: tt.bodySmall?.copyWith(height: 1.55),
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(children: [
-              Text(
-                context.l.readMore,
-                style: TextStyle(
-                  color: accent,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(width: 3),
-              Icon(Icons.arrow_forward, color: accent, size: 11),
-            ]),
           ],
         ),
       ),
     );
   }
+}
+
+/// A cheap, deterministic speckle overlay giving cards a manuscript /
+/// parchment-grain feel instead of a flat gradient.
+class _GrainOverlay extends StatelessWidget {
+  const _GrainOverlay();
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return IgnorePointer(
+      child: CustomPaint(
+        painter: _GrainPainter(isDark ? 0.05 : 0.035),
+        size: Size.infinite,
+      ),
+    );
+  }
+}
+
+class _GrainPainter extends CustomPainter {
+  final double opacity;
+  const _GrainPainter(this.opacity);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rnd = math.Random(7);
+    final paint = Paint()..color = Colors.black.withValues(alpha: opacity);
+    for (int i = 0; i < 130; i++) {
+      final dx = rnd.nextDouble() * size.width;
+      final dy = rnd.nextDouble() * size.height;
+      final r = rnd.nextDouble() * 0.7 + 0.3;
+      canvas.drawCircle(Offset(dx, dy), r, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GrainPainter oldDelegate) => false;
 }
 
 // ── Heroes Preview Section ────────────────────────────────────────────────────
@@ -740,6 +760,7 @@ class _HeroesPreviewSection extends ConsumerWidget {
       children: [
         _SectionHeader(
           context.l.kebenaHeroes,
+          subtitle: 'Warriors, scholars & leaders',
           actionLabel: context.l.seeAll,
           onAction: () => context.go('/heroes'),
         ),
@@ -770,24 +791,28 @@ class _HeroCard extends StatelessWidget {
   final HeroEntity hero;
   const _HeroCard(this.hero);
 
-  // Integrated with app palette — no loud colors
-  Color _accent(bool isDark) {
-    return switch (hero.category) {
-      'Warrior' => isDark ? const Color(0xFF5C2A2A) : const Color(0xFF7B3A3A),
-      'Scholar' => isDark ? const Color(0xFF1A2E4A) : const Color(0xFF1B4332),
-      'Leader' => isDark ? const Color(0xFF1A3A2A) : const Color(0xFF1B4332),
-      'Spiritual' => isDark ? const Color(0xFF2E1A3A) : const Color(0xFF3A2060),
-      _ => AppColors.primary,
-    };
-  }
+  static const _accents = {
+    'Warrior':  AppColors.terracotta,
+    'Scholar':  AppColors.gold,
+    'Leader':   AppColors.secondary,
+    'Spiritual': AppColors.indigo,
+  };
+
+  static const _icons = {
+    'Warrior': '⚔️',
+    'Scholar': '📜',
+    'Leader':  '👑',
+    'Spiritual': '🕊️',
+  };
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = _accent(isDark);
+    final accent = _accents[hero.category] ?? AppColors.primary;
     final cardBg = isDark ? AppColors.darkCard : AppColors.lightCard;
     final border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
     final tt = Theme.of(context).textTheme;
+    final icon = _icons[hero.category] ?? '🏛️';
 
     return GestureDetector(
       onTap: () => context.push('/heroes/detail', extra: hero),
@@ -797,70 +822,107 @@ class _HeroCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           color: cardBg,
           border: Border.all(color: border),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.06),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // top accent strip
-            Container(
-              height: 4,
-              color: accent,
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // category badge
+            // ── Photo / placeholder top half ──
+            SizedBox(
+              height: 100,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (hero.imageUrl != null)
+                    CachedNetworkImage(
+                      imageUrl: hero.imageUrl!,
+                      fit: BoxFit.cover,
+                      errorWidget: (_, __, ___) => _HeroCardPlaceholder(
+                          accent: accent, icon: icon, isDark: isDark),
+                    )
+                  else
+                    _HeroCardPlaceholder(accent: accent, icon: icon, isDark: isDark),
+                  // gradient scrim for text legibility
+                  if (hero.imageUrl != null)
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(
-                        color: accent.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20),
-                        border:
-                            Border.all(color: accent.withValues(alpha: 0.25)),
-                      ),
-                      child: Text(
-                        hero.category.toUpperCase(),
-                        style: TextStyle(
-                          color: accent,
-                          fontSize: 8,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: .8,
+                        gradient: LinearGradient(
+                          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.65)],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0.4, 1.0],
                         ),
                       ),
                     ),
-                    const Spacer(),
+                  // category badge
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.90),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        hero.category.toUpperCase(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.4,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // ── Text body ──
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
                       hero.name,
                       style: tt.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                         height: 1.2,
+                        fontSize: 12,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      hero.era,
-                      style: tt.bodySmall,
-                    ),
-                    const SizedBox(height: 6),
+                    const Spacer(),
                     Row(children: [
-                      Text(
-                        context.l.read,
-                        style: TextStyle(
-                          color: accent,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                      Container(
+                        width: 3,
+                        height: 3,
+                        decoration: const BoxDecoration(
+                            shape: BoxShape.circle, color: AppColors.gold),
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          hero.era,
+                          style: const TextStyle(
+                            color: AppColors.gold,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const SizedBox(width: 3),
-                      Icon(Icons.arrow_forward_rounded,
-                          color: accent, size: 11),
                     ]),
                   ],
                 ),
@@ -869,6 +931,31 @@ class _HeroCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _HeroCardPlaceholder extends StatelessWidget {
+  final Color accent;
+  final String icon;
+  final bool isDark;
+  const _HeroCardPlaceholder(
+      {required this.accent, required this.icon, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            accent.withValues(alpha: isDark ? 0.35 : 0.18),
+            accent.withValues(alpha: isDark ? 0.15 : 0.07),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: Center(child: Text(icon, style: const TextStyle(fontSize: 32))),
     );
   }
 }
@@ -885,6 +972,7 @@ class _LatestNewsSection extends ConsumerWidget {
       children: [
         _SectionHeader(
           context.l.latestNews,
+          subtitle: 'From the Woreda',
           actionLabel: context.l.seeAll,
           onAction: () => context.go('/news'),
         ),
@@ -1008,7 +1096,7 @@ class _CategoryPill extends StatelessWidget {
           color: color,
           fontSize: 9,
           fontWeight: FontWeight.w700,
-          letterSpacing: .6,
+          letterSpacing: 1.5,
         ),
       ),
     );
@@ -1030,39 +1118,61 @@ class _QuickFactsBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final tt = Theme.of(context).textTheme;
+    final dividerColor = AppColors.gold.withValues(alpha: isDark ? 0.18 : 0.16);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard : AppColors.lightCard,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+          gradient: LinearGradient(
+            colors: isDark
+                ? [AppColors.darkSurface, const Color(0xFF1C1710)]
+                : [AppColors.parchment, AppColors.lightBg],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.gold.withValues(alpha: isDark ? 0.25 : 0.20)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Text(context.l.quickFacts,
-                    style: tt.titleSmall),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: _facts
-                  .map((f) => Flexible(
-                        child: _FactItem(
-                          emoji: f.$1,
-                          label: f.$2,
-                          value: f.$3,
-                        ),
-                      ))
-                  .toList(),
+            Text(context.l.quickFacts.toUpperCase(),
+                style: const TextStyle(
+                  color: AppColors.gold,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 2.2,
+                )),
+            const SizedBox(height: 16),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < _facts.length; i++) ...[
+                    if (i > 0)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: VerticalDivider(
+                            width: 1, thickness: 1, color: dividerColor),
+                      ),
+                    Expanded(
+                      child: _FactItem(
+                        emoji: _facts[i].$1,
+                        label: _facts[i].$2,
+                        value: _facts[i].$3,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ],
         ),
@@ -1081,21 +1191,29 @@ class _FactItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final labelColor = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(emoji, style: const TextStyle(fontSize: 22)),
-        const SizedBox(height: 4),
+        Text(emoji, style: const TextStyle(fontSize: 20)),
+        const SizedBox(height: 6),
         Text(
           value,
-          style: tt.labelLarge?.copyWith(color: AppColors.gold),
+          style: const TextStyle(
+            color: AppColors.gold,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.4,
+          ),
           textAlign: TextAlign.center,
           overflow: TextOverflow.ellipsis,
           maxLines: 1,
         ),
+        const SizedBox(height: 2),
         Text(
           label,
-          style: tt.bodySmall,
+          style: TextStyle(color: labelColor, fontSize: 10.5),
           textAlign: TextAlign.center,
           overflow: TextOverflow.ellipsis,
           maxLines: 1,
