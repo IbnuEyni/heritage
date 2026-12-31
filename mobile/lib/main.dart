@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -11,7 +13,6 @@ import 'data/datasources/isar_service.dart';
 import 'data/datasources/sync_service.dart';
 import 'data/isar/notification_item.dart';
 import 'firebase_options.dart';
-import 'l10n/app_localizations.dart';
 import 'ui/router.dart';
 
 // Firebase is not supported on Linux (dev desktop only).
@@ -25,13 +26,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 const _kThemeKey = 'app_theme_mode';
 const _kLocaleKey = 'app_locale';
-
-// ── Supported locales ─────────────────────────────────────────────────────────
-const _supportedLocales = [
-  Locale('en'),
-  Locale('am'),
-  Locale('om'),
-];
 
 // ── Locale provider ───────────────────────────────────────────────────────────
 class _LocaleNotifier extends StateNotifier<Locale> {
@@ -76,23 +70,6 @@ void main() async {
 
   if (_firebaseSupported) {
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
-      final n = message.notification;
-      if (n == null) return;
-      final item = NotificationItem()
-        ..title = n.title ?? 'New Update'
-        ..body = n.body ?? ''
-        ..topic = message.from
-        ..isRead = false
-        ..receivedAt = DateTime.now();
-      await IsarService().saveNotification(item);
-    });
-
-    final fcm = FirebaseMessaging.instance;
-    await fcm.requestPermission();
-    await fcm.subscribeToTopic(AppConstants.fcmTopicWoreda);
-    await fcm.subscribeToTopic(AppConstants.fcmTopicCulture);
   }
 
   runApp(ProviderScope(
@@ -102,6 +79,40 @@ void main() async {
     ],
     child: const HeritageApp(),
   ));
+
+  // Runs after the UI is up: these calls wait on the user and the network,
+  // so they must never block or crash startup.
+  if (_firebaseSupported) unawaited(_setupNotifications());
+}
+
+Future<void> _setupNotifications() async {
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
+    final n = message.notification;
+    if (n == null) return;
+    final item = NotificationItem()
+      ..title = n.title ?? 'New Update'
+      ..body = n.body ?? ''
+      ..topic = message.from
+      ..isRead = false
+      ..receivedAt = DateTime.now();
+    await IsarService().saveNotification(item);
+  });
+
+  final fcm = FirebaseMessaging.instance;
+  try {
+    await fcm.requestPermission();
+  } catch (e) {
+    debugPrint('Notification permission request failed: $e');
+  }
+  // Independent, so one failure doesn't skip the other. Retried next launch.
+  for (final topic in [
+    AppConstants.fcmTopicWoreda,
+    AppConstants.fcmTopicCulture,
+  ]) {
+    unawaited(fcm.subscribeToTopic(topic).catchError((Object e) {
+      debugPrint('Subscribing to $topic failed: $e');
+    }));
+  }
 }
 
 // ── Persisted theme notifier ──────────────────────────────────────────────────
@@ -159,10 +170,11 @@ class _HeritageAppState extends ConsumerState<HeritageApp> {
     // localeProvider directly, bypassing MaterialApp's locale.
     final materialLocale =
         locale.languageCode == 'om' ? const Locale('es') : locale;
+    final ethiopic = locale.languageCode == 'am';
     return MaterialApp.router(
       title: 'Kebena Heritage',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: AppTheme.light(ethiopic: ethiopic),
+      darkTheme: AppTheme.dark(ethiopic: ethiopic),
       themeMode: themeMode,
       locale: materialLocale,
       supportedLocales: const [Locale('en'), Locale('am'), Locale('es')],
